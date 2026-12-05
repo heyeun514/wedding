@@ -549,6 +549,17 @@
     font-size:15px; font-weight:700; letter-spacing:.03em;
   }
   .rsvp-submit:disabled{ opacity:.6; cursor:not-allowed; }
+  .rsvp-sheet-foot{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:12px; padding-top:10px;
+    border-top:1px solid rgba(47,111,126,.12);
+  }
+  .rsvp-foot-btn{
+    appearance:none; border:none; background:none;
+    font-family:'Gowun Batang', serif; font-size:12.5px;
+    color:var(--ink-soft); cursor:pointer; padding:4px 2px;
+  }
+  .rsvp-foot-btn:active{ color:var(--accent); }
 
   /* ---------- closing ---------- */
   #closing .glass-card{
@@ -678,6 +689,10 @@
 
         <div id="rsvpError" class="rsvp-error" role="alert"></div>
         <button type="submit" id="rsvpSubmitBtn" class="btn solid rsvp-submit">참석 의사 전달하기</button>
+        <div class="rsvp-sheet-foot">
+          <button type="button" class="rsvp-foot-btn" id="rsvpHideToday">오늘 하루 보지 않기</button>
+          <button type="button" class="rsvp-foot-btn" id="rsvpLater">나중에 입력할게요</button>
+        </div>
       </form>
     </div>
   </div>
@@ -1243,9 +1258,12 @@
 
   // ---------- 11. RSVP modal & Google Sheets submit ----------
   var RSVP_STORAGE_KEY = 'wedding_rsvp_v1';
+  var RSVP_HIDE_UNTIL_KEY = 'wedding_rsvp_hide_until_v1';
   var rsvpModal = document.getElementById('rsvpModal');
   var openRsvpBtn = document.getElementById('openRsvpBtn');
   var rsvpClose = document.getElementById('rsvpClose');
+  var rsvpHideToday = document.getElementById('rsvpHideToday');
+  var rsvpLater = document.getElementById('rsvpLater');
   var rsvpForm = document.getElementById('rsvpForm');
   var rsvpNameInput = document.getElementById('rsvpName');
   var rsvpPhoneInput = document.getElementById('rsvpPhone');
@@ -1349,6 +1367,15 @@
 
   if(openRsvpBtn) openRsvpBtn.addEventListener('click', openRsvpModal);
   if(rsvpClose) rsvpClose.addEventListener('click', closeRsvpModal);
+  if(rsvpLater) rsvpLater.addEventListener('click', closeRsvpModal);
+  if(rsvpHideToday){
+    rsvpHideToday.addEventListener('click', function(){
+      try {
+        localStorage.setItem(RSVP_HIDE_UNTIL_KEY, String(Date.now() + 24 * 60 * 60 * 1000));
+      } catch(e){}
+      closeRsvpModal();
+    });
+  }
   if(rsvpModal){
     rsvpModal.addEventListener('click', function(e){
       if(e.target === rsvpModal) closeRsvpModal();
@@ -1456,6 +1483,22 @@
   }
 
   renderSavedRsvp();
+
+  // 미제출 방문자에게 진입 2.5초 후 자동 팝업 (오늘 하루 보지 않기 선택 시 제외)
+  (function scheduleAutoRsvpPopup(){
+    try {
+      if(localStorage.getItem(RSVP_STORAGE_KEY)) return;
+      var hideUntil = parseInt(localStorage.getItem(RSVP_HIDE_UNTIL_KEY) || '0', 10);
+      if(hideUntil && Date.now() < hideUntil) return;
+    } catch(e){}
+    setTimeout(function(){
+      var imgModalOpen = modal && modal.classList.contains('show');
+      var rsvpOpen = rsvpModal && rsvpModal.classList.contains('show');
+      if(!imgModalOpen && !rsvpOpen){
+        openRsvpModal();
+      }
+    }, 2500);
+  })();
 
 })();
 </script>
