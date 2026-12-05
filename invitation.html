@@ -411,6 +411,145 @@
   }
   .icon-btn:active{ transform:scale(.92); background:rgba(47,111,126,.1); }
 
+  /* ---------- rsvp section & modal ---------- */
+  body.modal-open{ overflow:hidden; }
+  .rsvp-summary-badge{
+    display:none;
+    margin:18px auto 0;
+    padding:10px 14px;
+    border-radius:14px;
+    background:rgba(47,111,126,.09);
+    border:1px solid rgba(47,111,126,.2);
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--accent);
+  }
+  .rsvp-summary-badge.show{ display:block; }
+  .rsvp-modal{
+    position:fixed; inset:0; z-index:120;
+    background:rgba(12,26,44,.65);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+    display:flex; align-items:flex-end; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity .25s ease;
+  }
+  .rsvp-modal.show{ opacity:1; pointer-events:auto; }
+  .rsvp-sheet{
+    width:100%; max-width:440px;
+    max-height:90vh;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+    background:rgba(249,252,252,.97);
+    border:1px solid rgba(255,255,255,.8);
+    border-radius:24px 24px 0 0;
+    padding:24px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+    box-shadow:0 -12px 40px rgba(10,30,45,.32);
+    transform:translateY(28px);
+    transition:transform .28s ease;
+    text-align:left;
+  }
+  .rsvp-modal.show .rsvp-sheet{ transform:translateY(0); }
+  @media (min-width:520px){
+    .rsvp-modal{ align-items:center; padding:20px; }
+    .rsvp-sheet{ border-radius:24px; padding:28px 26px; }
+  }
+  .rsvp-sheet-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .rsvp-sheet-title{
+    font-size:20px; font-weight:700; color:var(--ink); letter-spacing:.03em;
+  }
+  .rsvp-close{
+    appearance:none; border:none; background:none;
+    font-size:28px; line-height:1; color:var(--ink-soft);
+    cursor:pointer; padding:4px 6px;
+  }
+  .rsvp-sheet-sub{
+    font-size:13.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:18px;
+  }
+  .rsvp-field{ margin-bottom:15px; }
+  .rsvp-label{
+    display:block; font-size:13.5px; font-weight:700; color:var(--ink);
+    margin-bottom:7px;
+  }
+  .rsvp-label .req{ color:var(--gold); margin-left:3px; }
+  .rsvp-label .opt{ font-weight:400; font-size:12px; color:var(--ink-soft); margin-left:4px; }
+  .rsvp-seg{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px;
+  }
+  .rsvp-seg.three{ grid-template-columns:1fr 1fr 1fr; }
+  .rsvp-seg-btn{
+    appearance:none;
+    border:1px solid rgba(47,111,126,.28);
+    background:#fff; color:var(--ink-soft);
+    font-family:'Gowun Batang', serif; font-size:14px;
+    padding:10px 8px; border-radius:12px;
+    cursor:pointer; transition:all .18s ease;
+  }
+  .rsvp-seg-btn.active{
+    background:var(--accent); border-color:var(--accent);
+    color:#fff; font-weight:700;
+    box-shadow:0 4px 12px rgba(47,111,126,.24);
+  }
+  .rsvp-input, .rsvp-textarea{
+    width:100%;
+    border:1px solid rgba(47,111,126,.26);
+    background:#fff; color:var(--ink);
+    font-family:'Gowun Batang', serif; font-size:15px;
+    padding:10px 13px; border-radius:12px;
+    outline:none; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .rsvp-input:focus, .rsvp-textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(47,111,126,.12);
+  }
+  .rsvp-textarea{ resize:none; line-height:1.6; }
+  .rsvp-row-2{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:10px;
+  }
+  .rsvp-stepper{
+    display:flex; align-items:center; justify-content:space-between;
+    border:1px solid rgba(47,111,126,.26);
+    background:#fff; border-radius:12px; padding:4px;
+  }
+  .rsvp-step-btn{
+    appearance:none; border:none;
+    width:38px; height:36px; border-radius:9px;
+    background:rgba(47,111,126,.1); color:var(--accent);
+    font-size:19px; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s ease;
+  }
+  .rsvp-step-btn:active{ background:var(--accent); color:#fff; }
+  .rsvp-step-val{
+    font-size:15px; font-weight:700; color:var(--ink);
+  }
+  .rsvp-attend-only.hidden{ display:none; }
+  .rsvp-consent{
+    display:flex; align-items:flex-start; gap:8px;
+    margin:14px 0 16px; padding:11px 12px;
+    background:rgba(47,111,126,.06); border-radius:12px;
+    font-size:12.5px; line-height:1.55; color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .rsvp-consent input{
+    margin-top:2px; accent-color:var(--accent);
+    width:16px; height:16px; flex-shrink:0;
+  }
+  .rsvp-error{
+    display:none; margin-bottom:12px;
+    font-size:13px; color:#b83b3b;
+    background:rgba(184,59,59,.08);
+    border:1px solid rgba(184,59,59,.2);
+    border-radius:10px; padding:9px 12px; line-height:1.5;
+  }
+  .rsvp-error.show{ display:block; }
+  .rsvp-submit{
+    width:100%; padding:13px 16px;
+    font-size:15px; font-weight:700; letter-spacing:.03em;
+  }
+  .rsvp-submit:disabled{ opacity:.6; cursor:not-allowed; }
+
   /* ---------- closing ---------- */
   #closing .glass-card{
     background:rgba(255,255,255,.14);
@@ -467,6 +606,82 @@
     <button class="modal-nav next" id="modalNext" aria-label="다음 사진">&#10095;</button>
   </div>
 
+  <!-- 참석 의사 전달 모달 -->
+  <div id="rsvpModal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" aria-hidden="true">
+    <div class="rsvp-sheet">
+      <div class="rsvp-sheet-head">
+        <h3 id="rsvpModalTitle" class="rsvp-sheet-title">참석 의사 전달</h3>
+        <button type="button" class="rsvp-close" id="rsvpClose" aria-label="닫기">&times;</button>
+      </div>
+      <p class="rsvp-sheet-sub">
+        귀한 시간 내어 참석해 주시는 모든 분들을<br>
+        정성껏 모실 수 있도록 참석 여부를 알려주세요.
+      </p>
+
+      <form id="rsvpForm" novalidate>
+        <div class="rsvp-field">
+          <span class="rsvp-label">어느 측 하객이신가요?<span class="req">*</span></span>
+          <div class="rsvp-seg" data-field="side">
+            <button type="button" class="rsvp-seg-btn active" data-value="신랑측">신랑측</button>
+            <button type="button" class="rsvp-seg-btn" data-value="신부측">신부측</button>
+          </div>
+        </div>
+
+        <div class="rsvp-field">
+          <span class="rsvp-label">참석 여부<span class="req">*</span></span>
+          <div class="rsvp-seg" data-field="attendance">
+            <button type="button" class="rsvp-seg-btn active" data-value="참석">참석할게요</button>
+            <button type="button" class="rsvp-seg-btn" data-value="불참">마음만 전할게요</button>
+          </div>
+        </div>
+
+        <div class="rsvp-field rsvp-row-2">
+          <div>
+            <label class="rsvp-label" for="rsvpName">성함<span class="req">*</span></label>
+            <input type="text" id="rsvpName" class="rsvp-input" placeholder="성함을 입력해 주세요" maxlength="30" autocomplete="name" required>
+          </div>
+          <div>
+            <label class="rsvp-label" for="rsvpPhone">연락처 뒤 4자리<span class="opt">(선택)</span></label>
+            <input type="tel" id="rsvpPhone" class="rsvp-input" placeholder="예: 1234" inputmode="numeric" maxlength="4">
+          </div>
+        </div>
+
+        <div id="rsvpAttendFields" class="rsvp-attend-only">
+          <div class="rsvp-field">
+            <span class="rsvp-label">참석 인원 (본인 포함)</span>
+            <div class="rsvp-stepper">
+              <button type="button" class="rsvp-step-btn" id="rsvpGuestMinus" aria-label="인원 감소">−</button>
+              <span class="rsvp-step-val" id="rsvpGuestVal">1명</span>
+              <button type="button" class="rsvp-step-btn" id="rsvpGuestPlus" aria-label="인원 증가">+</button>
+            </div>
+          </div>
+
+          <div class="rsvp-field">
+            <span class="rsvp-label">식사 여부</span>
+            <div class="rsvp-seg three" data-field="meal">
+              <button type="button" class="rsvp-seg-btn active" data-value="식사 예정">식사 예정</button>
+              <button type="button" class="rsvp-seg-btn" data-value="식사 안 함">식사 안 함</button>
+              <button type="button" class="rsvp-seg-btn" data-value="미정">미정</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rsvp-field">
+          <label class="rsvp-label" for="rsvpMessage">전달하실 말씀<span class="opt">(선택)</span></label>
+          <textarea id="rsvpMessage" class="rsvp-textarea" rows="2" maxlength="200" placeholder="축하 메시지나 전달사항을 남겨주세요"></textarea>
+        </div>
+
+        <label class="rsvp-consent">
+          <input type="checkbox" id="rsvpConsent" checked>
+          <span>[필수] 참석 여부 및 식사 인원 확인을 위한 성함·연락처 수집에 동의합니다.</span>
+        </label>
+
+        <div id="rsvpError" class="rsvp-error" role="alert"></div>
+        <button type="submit" id="rsvpSubmitBtn" class="btn solid rsvp-submit">참석 의사 전달하기</button>
+      </form>
+    </div>
+  </div>
+
   <main>
 
     <!-- HERO : 수면 -->
@@ -521,6 +736,25 @@
           <div class="venue-addr">서울 서초구 서초대로74길 11</div>
           <div class="btn-row">
             <button class="btn solid" id="addCalendar">캘린더에 추가</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 참석 의사 전달 : RSVP -->
+    <section class="dive-section" id="rsvp">
+      <div class="wrap">
+        <div class="glass-card reveal">
+          <div class="eyebrow">R.S.V.P</div>
+          <h2 class="section-title">참석 의사 전달</h2>
+          <p>
+            축하의 마음으로 참석해 주시는<br>
+            모든 분들을 귀하게 모실 수 있도록<br>
+            참석 여부를 미리 알려주시면 감사하겠습니다.
+          </p>
+          <div id="rsvpSummaryBadge" class="rsvp-summary-badge"></div>
+          <div class="btn-row" style="margin-top:22px;">
+            <button type="button" class="btn solid" id="openRsvpBtn">참석 의사 전달하기</button>
           </div>
         </div>
       </div>
@@ -715,6 +949,11 @@
 
 <script>
 (function(){
+  // ---------- 0. RSVP Google Apps Script 웹 앱 URL ----------
+  // rsvp/SETUP.md 안내에 따라 배포한 웹 앱 URL을 아래에 입력하세요.
+  // 예: 'https://script.google.com/macros/s/AKfycb.../exec'
+  var RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIWBWgkj-khY0pu5--7JWG1lr1miTMUKGiKI9PlRmwIM2aJGLkd2OIuB-XgYi5Vnh_4A/exec';
+
   // ---------- 1. depth color interpolation ----------
   var stops = [
     {p:0.00, c:[244,249,247]},
@@ -1001,6 +1240,222 @@
       else if(touchEndX - touchStartX > 40){ showGalleryImage(modalCurrentIndex - 1); }
     }, {passive:true});
   }
+
+  // ---------- 11. RSVP modal & Google Sheets submit ----------
+  var RSVP_STORAGE_KEY = 'wedding_rsvp_v1';
+  var rsvpModal = document.getElementById('rsvpModal');
+  var openRsvpBtn = document.getElementById('openRsvpBtn');
+  var rsvpClose = document.getElementById('rsvpClose');
+  var rsvpForm = document.getElementById('rsvpForm');
+  var rsvpNameInput = document.getElementById('rsvpName');
+  var rsvpPhoneInput = document.getElementById('rsvpPhone');
+  var rsvpMessageInput = document.getElementById('rsvpMessage');
+  var rsvpConsentInput = document.getElementById('rsvpConsent');
+  var rsvpAttendFields = document.getElementById('rsvpAttendFields');
+  var rsvpGuestMinus = document.getElementById('rsvpGuestMinus');
+  var rsvpGuestPlus = document.getElementById('rsvpGuestPlus');
+  var rsvpGuestVal = document.getElementById('rsvpGuestVal');
+  var rsvpError = document.getElementById('rsvpError');
+  var rsvpSubmitBtn = document.getElementById('rsvpSubmitBtn');
+  var rsvpSummaryBadge = document.getElementById('rsvpSummaryBadge');
+
+  var rsvpState = {
+    side: '신랑측',
+    attendance: '참석',
+    guests: 1,
+    meal: '식사 예정'
+  };
+
+  function setSegmentValue(field, value){
+    rsvpState[field] = value;
+    var group = rsvpForm.querySelector('.rsvp-seg[data-field="' + field + '"]');
+    if(!group) return;
+    group.querySelectorAll('.rsvp-seg-btn').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-value') === value);
+    });
+    if(field === 'attendance' && rsvpAttendFields){
+      rsvpAttendFields.classList.toggle('hidden', value !== '참석');
+    }
+  }
+
+  function setGuests(count){
+    rsvpState.guests = Math.max(1, Math.min(10, count));
+    if(rsvpGuestVal){
+      rsvpGuestVal.textContent = rsvpState.guests + '명';
+    }
+  }
+
+  function showRsvpError(msg){
+    if(!rsvpError) return;
+    if(msg){
+      rsvpError.textContent = msg;
+      rsvpError.classList.add('show');
+    } else {
+      rsvpError.textContent = '';
+      rsvpError.classList.remove('show');
+    }
+  }
+
+  function renderSavedRsvp(){
+    try {
+      var raw = localStorage.getItem(RSVP_STORAGE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!saved || !saved.name) return;
+      var detail = saved.attendance === '참석'
+        ? ('참석 (' + saved.guests + '명 · ' + saved.meal + ')')
+        : '불참';
+      if(rsvpSummaryBadge){
+        rsvpSummaryBadge.textContent = '전달 완료 · ' + saved.side + ' ' + saved.name + '님 · ' + detail;
+        rsvpSummaryBadge.classList.add('show');
+      }
+      if(openRsvpBtn){
+        openRsvpBtn.textContent = '참석 의사 수정하기';
+      }
+    } catch(e){}
+  }
+
+  function prefillFromSaved(){
+    try {
+      var raw = localStorage.getItem(RSVP_STORAGE_KEY);
+      if(!raw) return;
+      var saved = JSON.parse(raw);
+      if(!saved) return;
+      if(saved.side) setSegmentValue('side', saved.side);
+      if(saved.attendance) setSegmentValue('attendance', saved.attendance);
+      if(saved.meal && saved.meal !== '해당없음') setSegmentValue('meal', saved.meal);
+      if(saved.guests) setGuests(parseInt(saved.guests, 10) || 1);
+      if(saved.name) rsvpNameInput.value = saved.name;
+      if(saved.phoneLast4) rsvpPhoneInput.value = saved.phoneLast4;
+      if(saved.message) rsvpMessageInput.value = saved.message;
+    } catch(e){}
+  }
+
+  function openRsvpModal(){
+    if(!rsvpModal) return;
+    showRsvpError('');
+    prefillFromSaved();
+    rsvpModal.classList.add('show');
+    rsvpModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeRsvpModal(){
+    if(!rsvpModal) return;
+    rsvpModal.classList.remove('show');
+    rsvpModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+  }
+
+  if(openRsvpBtn) openRsvpBtn.addEventListener('click', openRsvpModal);
+  if(rsvpClose) rsvpClose.addEventListener('click', closeRsvpModal);
+  if(rsvpModal){
+    rsvpModal.addEventListener('click', function(e){
+      if(e.target === rsvpModal) closeRsvpModal();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && rsvpModal && rsvpModal.classList.contains('show')){
+      closeRsvpModal();
+    }
+  });
+
+  if(rsvpForm){
+    rsvpForm.querySelectorAll('.rsvp-seg').forEach(function(group){
+      var field = group.getAttribute('data-field');
+      group.querySelectorAll('.rsvp-seg-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          setSegmentValue(field, btn.getAttribute('data-value'));
+          showRsvpError('');
+        });
+      });
+    });
+
+    if(rsvpGuestMinus) rsvpGuestMinus.addEventListener('click', function(){ setGuests(rsvpState.guests - 1); });
+    if(rsvpGuestPlus) rsvpGuestPlus.addEventListener('click', function(){ setGuests(rsvpState.guests + 1); });
+
+    if(rsvpPhoneInput){
+      rsvpPhoneInput.addEventListener('input', function(){
+        rsvpPhoneInput.value = rsvpPhoneInput.value.replace(/\D/g, '').slice(0, 4);
+      });
+    }
+
+    rsvpForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      showRsvpError('');
+
+      var name = (rsvpNameInput.value || '').trim();
+      var phoneLast4 = (rsvpPhoneInput.value || '').replace(/\D/g, '').slice(0, 4);
+      var message = (rsvpMessageInput.value || '').trim();
+
+      if(!name){
+        showRsvpError('성함을 입력해 주세요.');
+        rsvpNameInput.focus();
+        return;
+      }
+      if(phoneLast4 && phoneLast4.length !== 4){
+        showRsvpError('연락처 뒤 4자리는 숫자 4자리로 입력하거나 비워두세요.');
+        rsvpPhoneInput.focus();
+        return;
+      }
+      if(!rsvpConsentInput.checked){
+        showRsvpError('개인정보 수집 및 이용에 동의해 주세요.');
+        return;
+      }
+      if(!RSVP_SCRIPT_URL){
+        showRsvpError('아직 구글 시트 연동 URL(RSVP_SCRIPT_URL)이 설정되지 않았습니다. rsvp/SETUP.md를 참고해 주세요.');
+        return;
+      }
+
+      var isAttending = rsvpState.attendance === '참석';
+      var payload = {
+        side: rsvpState.side,
+        attendance: rsvpState.attendance,
+        name: name,
+        phoneLast4: phoneLast4,
+        guests: isAttending ? rsvpState.guests : 0,
+        meal: isAttending ? rsvpState.meal : '해당없음',
+        message: message
+      };
+
+      rsvpSubmitBtn.disabled = true;
+      rsvpSubmitBtn.textContent = '전달 중...';
+
+      fetch(RSVP_SCRIPT_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(result){
+        if(!result || result.status !== 'success'){
+          throw new Error((result && result.message) || '저장에 실패했습니다.');
+        }
+        try {
+          localStorage.setItem(RSVP_STORAGE_KEY, JSON.stringify(payload));
+        } catch(err){}
+        renderSavedRsvp();
+        closeRsvpModal();
+        showToast(result.updated ? '참석 의사가 수정되었습니다' : '참석 의사가 전달되었습니다');
+      })
+      .catch(function(err){
+        console.error('RSVP submit error:', err);
+        showRsvpError('전달 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      })
+      .finally(function(){
+        rsvpSubmitBtn.disabled = false;
+        rsvpSubmitBtn.textContent = '참석 의사 전달하기';
+      });
+    });
+  }
+
+  renderSavedRsvp();
 
 })();
 </script>
