@@ -1484,7 +1484,7 @@
 
   renderSavedRsvp();
 
-  // 미제출 방문자에게 진입 2.5초 후 자동 팝업 (오늘 하루 보지 않기 선택 시 제외)
+  // 미제출 방문자에게 진입 5초 후 자동 팝업 (오늘 하루 보지 않기 선택 시 제외)
   (function scheduleAutoRsvpPopup(){
     try {
       if(localStorage.getItem(RSVP_STORAGE_KEY)) return;
@@ -1497,7 +1497,7 @@
       if(!imgModalOpen && !rsvpOpen){
         openRsvpModal();
       }
-    }, 2500);
+    }, 5000);
   })();
 
 })();
